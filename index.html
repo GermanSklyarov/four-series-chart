@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Four Series Chart</title>
+    <link rel="stylesheet" href="./styles.css?v=5" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="chart-workspace" aria-label="Four series chart demo">
+        <div class="chart-stage">
+          <div id="chart" class="chart-mount"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      import { createFourSeriesChart } from "./src/four-series-chart.js";
+      import { sampleSeries } from "./src/sample-data.js";
+
+      const chartOptions = {
+        series: sampleSeries,
+        theme: {
+          background: "#ffe3e8",
+          border: "#c9b9ba",
+        },
+      };
+
+      const workspace = document.querySelector(".chart-workspace");
+      workspace.style.setProperty("--chart-shell-bg", chartOptions.theme.background);
+      workspace.style.setProperty("--chart-shell-border", "#ffd1d9");
+
+      const chart = createFourSeriesChart(document.querySelector("#chart"), chartOptions);
+
+      window.demoChart = chart;
+    </script>
+  </body>
+</html>
